@@ -124,7 +124,7 @@ const DataSecurity: React.FC = () => {
           <article id="hosting" className={styles.card}>
             <h3>5. Hosting & Auftragsverarbeiter</h3>
             <p>Unsere Website wird bei <strong>Vercel Inc.</strong> (USA, Server in der EU/weltweit über ein Content Delivery Network) betrieben.
-              Die Kontakt- und Anfrageformulare werden über <strong>Formspree Inc.</strong> (USA) übermittelt; die Angaben gehen per E-Mail an uns.
+              Für allgemeine Kontaktanfragen verwenden wir <strong>Formspree Inc.</strong> (USA). Die Angaben erreichen uns per E-Mail.
               Mit Dienstleistern, die in unserem Auftrag Daten verarbeiten (Hosting, Formulare, Wartung), bestehen Auftragsverarbeitungsverträge
               bzw. gelten deren Datenschutzbedingungen mit Standardvertragsklauseln.</p>
           </article>
@@ -165,6 +165,9 @@ const DataSecurity: React.FC = () => {
             <h3>8. Kontakt & Terminvereinbarung</h3>
             <p>Bei Kontaktaufnahme oder Terminbuchung (z.&nbsp;B. <em>Besichtigungstermin vor Ort</em> oder <em>Showroom-Reservierung</em>) verarbeiten wir die von Ihnen angegebenen Daten
               (Name, Kontaktdaten, Terminwunsch, Nachrichteninhalt) zur Bearbeitung der Anfrage und Organisation des Termins.</p>
+            <p>Für den Bad-Samstag speichern wir Name, Telefon, Postleitzahl, Wunschtermin, Herkunftskanal und Bearbeitungsstand in einem privaten Terminkalender bei Vercel.
+              Nur die zuständigen Mitarbeitenden haben Zugang. Über Resend Inc. (USA) erhalten sie einen internen Termin-Hinweis ohne Ihren Namen oder Ihre Telefonnummer.
+              Zum Schutz vor Mehrfachanfragen begrenzen wir die Anzahl der Anfragen mit einem kurzzeitig verwendeten Prüfwert aus der IP-Adresse.</p>
             <p>Rechtsgrundlage: Vertragliche Anbahnung/Erfüllung bzw. berechtigtes Interesse an effizienter Kommunikation; bei Einwilligung (z.&nbsp;B. Marketing) basiert die Verarbeitung auf Ihrer Einwilligung.</p>
           </article>
 

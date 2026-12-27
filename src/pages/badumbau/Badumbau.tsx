@@ -7,6 +7,7 @@ import { badumbauFaq } from '../../data/faq';
 import { references, photoUrl } from '../../data/references';
 import { generateFAQStructuredData, generateBreadcrumbStructuredData } from '../../utils/structuredData';
 import { trackLead } from '../../utils/tracking';
+import { useAvailableDays } from '../bad-samstag/useAvailableDays';
 
 const PAGE_URL = `${business.siteUrl}/badumbau-zofingen`;
 
@@ -19,6 +20,7 @@ const steps = [
 ];
 
 const Badumbau: React.FC = () => {
+  const saturdays = useAvailableDays();
   const [isVisible, setIsVisible] = useState(false);
   const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'error'>('idle');
 
@@ -132,6 +134,9 @@ const Badumbau: React.FC = () => {
             erhalten Sie nach der Besichtigung.
           </p>
           <div className={styles.heroActions}>
+            {!!saturdays?.length && (
+              <Link to="/bad-samstag" className={styles.ctaPrimary}>Bad-Samstag in Zofingen</Link>
+            )}
             <a href="#anfrage" className={styles.ctaPrimary}>
               Besichtigung anfragen
             </a>
