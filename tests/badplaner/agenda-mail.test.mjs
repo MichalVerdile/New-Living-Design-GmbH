@@ -73,6 +73,17 @@ test('notices omit customer data, stay identical on retry, and change key on boo
   }
 });
 
+test('internal delivery check goes to both regular recipients with a visible test label and no phone', async () => {
+  const { mail, calls } = capture();
+  await mail.notify({ ...booking, name: 'Prova interna NLD', phone: '0700000001' });
+  assert.deepEqual(calls[0].body.to, [business.emailSecondary, business.email]);
+  assert.match(calls[0].body.subject, /^PROVA NLD/);
+  assert.match(calls[0].body.text, /Nessun cliente da richiamare/);
+  assert.doesNotMatch(calls[0].body.text, /0700000001/);
+  await mail.notify({ ...booking, name: 'Prova interna NLD' });
+  assert.doesNotMatch(calls[1].body.subject, /PROVA/);
+});
+
 test('missing configuration and uncertain provider replies fail without disclosing any detail', async () => {
   const { mail, calls } = capture({});
   const neutral = { message: 'Invio email non confermato.' };

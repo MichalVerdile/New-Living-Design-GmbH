@@ -44,14 +44,18 @@ export function createMail(env: Record<string, string | undefined>, send: typeof
       const source = channels.get(row.source) ?? 'Diretto';
       const via = row.via === 'direct' ? '' : ` · ${channels.get(row.via) ?? 'Altro'}`;
       const state = { pending: 'Da confermare', confirmed: 'Confermato', cancelled: 'Annullato' }[row.status];
+      // Only label the synthetic QA contact. The booking, security and delivery paths stay identical.
+      const test = row.name === 'Prova interna NLD' && row.phone === '0700000001';
       const text = [
+        ...(test ? ['PROVA INTERNA NLD · Nessun cliente da richiamare.', ''] : []),
         `Bad-Samstag a Zofingen · ${state}`,
         `${dateLabel.format(new Date(row.date))}, ${time}`,
         `Provenienza · ${source}${via}`,
         `Riferimento · ${row.id.slice(0, 8).toUpperCase()}`,
         '', 'Apri l’agenda per i dettagli.', `${business.siteUrl}/agenda/`,
       ].join('\n');
-      await deliver(recipients, 'Bad-Samstag · Aggiornamento in agenda', text, `agenda/${row.id}/${row.updatedAt}`);
+      const subject = test ? 'PROVA NLD · Bad-Samstag · Verifica notifiche' : 'Bad-Samstag · Aggiornamento in agenda';
+      await deliver(recipients, subject, text, `agenda/${row.id}/${row.updatedAt}`);
     },
   };
 }

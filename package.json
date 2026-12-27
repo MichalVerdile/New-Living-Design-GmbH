@@ -20,6 +20,7 @@
     "@vercel/analytics": "^1.5.0",
     "@vercel/blob": "2.9.0",
     "@vercel/og": "^0.8.5",
+    "@vercel/oidc": "3.8.10",
     "@vercel/speed-insights": "^1.2.0",
     "react": "^18.3.1",
     "react-cookie-consent": "^9.0.0",
