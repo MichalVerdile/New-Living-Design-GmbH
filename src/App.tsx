@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import BadSamstag from './pages/bad-samstag/BadSamstag';
 import { Header, Footer, Home, Products, Services, About, Contact, Booking, DataSecurity, Impressum, AGB, Badumbau, Badplaner, Referenzen, Blog, BlogPost } from './components';
 import './App.css';
 import ScrollToTop from './components/scroll-helper/ScrollToTop';
@@ -21,6 +22,7 @@ import { initTrackingFromConsent, installLeadClickTracking } from './utils/track
  * main.tsx (Browser) bzw. entry-server.tsx (statisches Prerendering).
  */
 function App() {
+  const { pathname } = useLocation();
   useEffect(() => {
     initTrackingFromConsent();
     installLeadClickTracking();
@@ -41,6 +43,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/badumbau-zofingen" element={<Badumbau />} />
+        <Route path="/bad-samstag" element={<BadSamstag />} />
         <Route path="/badplaner" element={<Badplaner />} />
         <Route path="/referenzen" element={<Referenzen />} />
         <Route path="/blog" element={<Blog />} />
@@ -66,7 +69,7 @@ function App() {
 
       {/* Cookie Banner for GDPR Compliance */}
       <CookieBanner />
-      <WhatsAppButton />
+      {!/^\/bad-samstag\/?$/.test(pathname) && <WhatsAppButton />}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './Booking.module.css';
+import { useAvailableDays } from '../bad-samstag/useAvailableDays';
 
 import beratungImage from '../../assets/shutterstock_2286698317.webp';
 import heroImage from '../../assets/shutterstock_2336703843.webp';
@@ -19,6 +20,7 @@ const galleryImages = [
 ];
 
 const Booking: React.FC = () => {
+  const saturdays = useAvailableDays();
   const [isVisible, setIsVisible] = useState(false);
   useEffect(() => setIsVisible(true), []);
 
@@ -95,6 +97,9 @@ const Booking: React.FC = () => {
                 des Raums entscheidend sind, kommen wir zu Ihnen vor Ort. Wir schlagen Ihnen den Termin vor, der zu
                 Ihrem Projekt passt.
               </p>
+              {!!saturdays?.length && (
+                <Link className={styles.saturday} to="/bad-samstag">Bad-Samstag im Januar anfragen</Link>
+              )}
             </div>
           </div>
           <div className={styles['hero-scroll-indicator']}>

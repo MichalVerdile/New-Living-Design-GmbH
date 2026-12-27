@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <meta name="referrer" content="same-origin">
+  <meta name="format-detection" content="telephone=no">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Agenda riservata · New Living Design</title>
+  <link rel="stylesheet" href="/agenda/agenda.css">
+  <script type="module" src="/agenda/agenda.js"></script>
+</head>
+<body>
+  <header>
+    <b>New Living Design</b>
+    <div id="session" hidden><span id="account"></span><button id="logout">Esci</button></div>
+  </header>
+  <main>
+    <p class="eyebrow">Zofingen · Gennaio 2027</p>
+    <h1>Agenda Bad-Samstag</h1>
+    <noscript>Attiva JavaScript per accedere all’agenda riservata.</noscript>
+    <div id="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+    <button id="retry" hidden>Riprova a caricare l’agenda</button>
+    <div id="app" inert>
+      <form id="access" method="post" autocomplete="off" class="panel" hidden>
+        <h2>Accesso riservato</h2>
+        <p id="help">Riceverai un codice monouso di 8 cifre all’indirizzo aziendale autorizzato.</p>
+        <label>Email aziendale
+          <input id="email" type="email" maxlength="254" required autocapitalize="none" spellcheck="false">
+        </label>
+        <label id="code-label" hidden>Codice di 8 cifre
+          <input id="code" type="text" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" autocomplete="one-time-code" disabled>
+        </label>
+        <div class="actions">
+          <button id="enter" class="primary" type="submit">Richiedi codice</button>
+          <button id="restart" type="button" hidden>Cambia email</button>
+        </div>
+      </form>
+      <div id="desk" hidden>
+        <div class="toolbar">
+          <p id="updated"></p>
+          <button id="refresh">Aggiorna agenda</button>
+        </div>
+        <div class="stats" id="stats"></div>
+        <section id="calendar" aria-label="Orari per sabato"></section>
+        <details class="panel" id="manual-panel">
+          <summary>Aggiungi un appuntamento telefonico</summary>
+          <p>Usa questa opzione per una nuova prenotazione già concordata. Se il cliente ha inviato una richiesta, confermala dall’elenco.</p>
+          <form id="manual" method="post" autocomplete="off">
+            <label>Data e ora concordate<select id="slot" required></select></label>
+            <label>Origine della richiesta
+              <select id="source" required>
+                <option value="phone">Telefono</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="facebook">Facebook</option>
+                <option value="instagram">Instagram</option>
+                <option value="tiktok">TikTok</option>
+              </select>
+            </label>
+            <label>Nome e cognome<input id="customer" type="text" maxlength="90" pattern=".*\S.*" required spellcheck="false"></label>
+            <label>Telefono<input id="phone" type="tel" maxlength="28" pattern="(?=(?:\D*\d){9,15}\D*$)\+?[0-9 .\(\)\-]+" title="Da 9 a 15 cifre con eventuale prefisso internazionale" required></label>
+            <label>CAP<input id="plz" inputmode="numeric" maxlength="4" pattern="[1-9][0-9]{3}" title="CAP svizzero di quattro cifre" required></label>
+            <button class="primary" type="submit">Registra e conferma</button>
+          </form>
+        </details>
+        <section aria-labelledby="open-title">
+          <h2 id="open-title">Richieste da gestire</h2>
+          <p>Conferma solo dopo la telefonata. Dopo due chiamate senza risposta scegli «Passa a flessibile» per liberare l’ora e tenere aperta la richiesta. «Annulla» chiude la richiesta e libera l’eventuale posto.</p>
+          <div id="pending"></div>
+        </section>
+        <section aria-labelledby="confirmed-title">
+          <h2 id="confirmed-title">Appuntamenti confermati</h2>
+          <div id="confirmed"></div>
+        </section>
+        <details class="panel">
+          <summary id="closed-title">Richieste annullate</summary>
+          <div id="cancelled"></div>
+        </details>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
